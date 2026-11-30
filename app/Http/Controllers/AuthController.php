@@ -7,6 +7,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -81,4 +83,36 @@ class AuthController extends Controller
 
         return redirect()->route('login');
     }
+public function apiLogin(Request $request): JsonResponse
+{
+    $dados = $request->validate([
+        'usuario' => ['required', 'string'],
+        'password' => ['required', 'string'],
+    ]);
+
+    $campo = filter_var(
+        $dados['usuario'],
+        FILTER_VALIDATE_EMAIL
+    ) ? 'email' : 'name';
+
+    $usuario = User::where($campo, $dados['usuario'])->first();
+
+    if (
+        ! $usuario ||
+        ! Hash::check($dados['password'], $usuario->password) ||
+        $usuario->status !== 'Ativo'
+    ) {
+        return response()->json([
+            'message' => 'Usuário ou senha inválidos.',
+        ], 401);
+    }
+
+    $token = $usuario->createToken('postman')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Login realizado com sucesso.',
+        'token' => $token,
+        'usuario' => $usuario,
+    ]);
+}
 }
