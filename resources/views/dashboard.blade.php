@@ -30,4 +30,5 @@
     <a class="home-card-link" href="{{ route('emprestimos.index') }}">Acessar <i class="fa-solid fa-arrow-right"></i></a>
     </article>
     </section>
+
 @endsection

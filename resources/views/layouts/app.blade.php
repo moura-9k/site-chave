@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     @yield('page-styles')
-    <link rel="stylesheet" href="{{ asset('css/control.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/control.css') }}?v={{ filemtime(public_path('css/control.css')) }}">
 </head>
 <body>
     <div class="app-shell">
@@ -58,7 +58,13 @@
                 <div class="breadcrumb"><span>Painel</span><i class="fa-solid fa-chevron-right"></i><strong>@yield('title', 'Início')</strong></div>
                 <div class="topbar-user">
                     <span class="topbar-user-name">{{ auth()->user()->name }}</span>
-                    <span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                    <a href="{{ route('profile.photo.edit') }}" class="avatar-link" aria-label="Alterar foto de perfil" title="Alterar foto de perfil">
+                        @if (auth()->user()->profile_photo_path)
+                            <img class="avatar" src="{{ asset('storage/' . auth()->user()->profile_photo_path) }}" alt="Foto de {{ auth()->user()->name }}">
+                        @else
+                            <span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                        @endif
+                    </a>
                 </div>
             </header>
 
@@ -69,6 +75,8 @@
             <footer class="footer">SENAI &middot; Sistema de Controle de Chaves</footer>
         </div>
     </div>
-    <script src="{{ asset('js/control.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="{{ asset('js/control.js') }}?v={{ filemtime(public_path('js/control.js')) }}" defer></script>
 </body>
 </html>

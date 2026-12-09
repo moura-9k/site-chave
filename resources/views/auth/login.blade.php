@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/control.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/control.css') }}?v={{ filemtime(public_path('css/control.css')) }}">
 </head>
 <body class="auth-page">
     <main class="auth-layout">
@@ -35,6 +35,10 @@
                     <p>Entre com seu usuário e senha para continuar.</p>
                 </div>
 
+                @if (session('status'))
+                    <div class="alert alert-success" role="status"><i class="fa-solid fa-circle-check"></i><span>{{ session('status') }}</span></div>
+                @endif
+
                 @if ($errors->any())
                     <div class="alert alert-error" role="alert">
                         <i class="fa-solid fa-circle-exclamation"></i><span>{{ $errors->first() }}</span>
@@ -59,6 +63,7 @@
                 </div>
                 <label class="remember-row"><input type="checkbox" name="remember" value="1"><span>Manter conectado</span></label>
                 <button class="button button-primary button-block" type="submit">Entrar <i class="fa-solid fa-arrow-right"></i></button>
+                <p class="register-hint">Ainda n&atilde;o tem uma conta? <a href="{{ route('register') }}">Cadastre-se</a></p>
                 @if (! \App\Models\User::query()->exists())
                     <p class="setup-hint">Primeiro acesso? <a href="{{ route('setup') }}">Cadastre o administrador da unidade</a>.</p>
                 @endif

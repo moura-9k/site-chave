@@ -33,7 +33,12 @@
                     <tbody>
                     @foreach ($chaves as $chave)
                         <tr>
-                            <td><strong>{{ $chave->identificacao }}</strong></td>
+                            <td>
+                                <div class="key-cell">
+                                    <span class="key-avatar key-avatar-{{ $chave->id % 4 }}" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+                                    <strong>{{ $chave->identificacao }}</strong>
+                                </div>
+                            </td>
                             <td>{{ $chave->local }}</td>
                             <td><span class="number-tag">{{ $chave->numero }}</span></td>
                             <td class="description-cell">{{ $chave->descricao ?: '—' }}</td>
@@ -44,7 +49,7 @@
                                 <div class="row-actions">
                                     <a class="icon-button" href="{{ route('chaves.show', $chave) }}" aria-label="Visualizar {{ $chave->identificacao }}" title="Visualizar"><i class="fa-regular fa-eye"></i></a>
                                     <a class="icon-button" href="{{ route('chaves.edit', $chave) }}" aria-label="Editar {{ $chave->identificacao }}" title="Editar"><i class="fa-regular fa-pen-to-square"></i></a>
-                                    <form method="POST" action="{{ route('chaves.destroy', $chave) }}" onsubmit="return confirm('Excluir esta chave?')">
+                                    <form method="POST" action="{{ route('chaves.destroy', $chave) }}" data-confirm="Excluir esta chave?">
                                         @csrf @method('DELETE')
                                         <button class="icon-button danger-button" type="submit" aria-label="Excluir {{ $chave->identificacao }}" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
                                     </form>

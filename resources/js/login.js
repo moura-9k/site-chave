@@ -1,9 +1,5 @@
-$(document ).ready(function() {
-    alert ("funfei");
+import $ from 'jquery';
 
-}
-
-
-
-
-   
+$(function () {
+    $('#exampleInputEmail1').trigger('focus');
+});

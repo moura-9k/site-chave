@@ -22,14 +22,23 @@
                     <tbody>
                     @foreach ($usuarios as $usuario)
                         <tr>
-                            <td><div class="user-cell"><span class="mini-avatar">{{ mb_strtoupper(mb_substr($usuario->name, 0, 1)) }}</span><strong>{{ $usuario->name }}</strong>@if ($usuario->is(auth()->user()))<span class="you-tag">Você</span>@endif</div></td>
+                            <td>
+                                <div class="user-cell">
+                                    @if ($usuario->profile_photo_path)
+                                        <img class="mini-avatar" src="{{ asset('storage/' . $usuario->profile_photo_path) }}" alt="Foto de {{ $usuario->name }}">
+                                    @else
+                                        <span class="mini-avatar">{{ mb_strtoupper(mb_substr($usuario->name, 0, 1)) }}</span>
+                                    @endif
+                                    <strong>{{ $usuario->name }}</strong>@if ($usuario->is(auth()->user()))<span class="you-tag">Você</span>@endif
+                                </div>
+                            </td>
                             <td>{{ $usuario->email }}</td>
                             <td>{{ $usuario->role }}</td>
                             <td><span @class(['status-pill', 'status-available' => $usuario->status === 'Ativo', 'status-inactive' => $usuario->status === 'Inativo'])>{{ $usuario->status }}</span></td>
                             <td>
                                 <div class="row-actions">
                                     <a class="icon-button" href="{{ route('usuarios.edit', $usuario) }}" aria-label="Editar {{ $usuario->name }}" title="Editar"><i class="fa-regular fa-pen-to-square"></i></a>
-                                    <form method="POST" action="{{ route('usuarios.destroy', $usuario) }}" onsubmit="return confirm('Excluir este usuário?')">
+                                    <form method="POST" action="{{ route('usuarios.destroy', $usuario) }}" data-confirm="Excluir este usuário?">
                                         @csrf @method('DELETE')
                                         <button class="icon-button danger-button" type="submit" aria-label="Excluir {{ $usuario->name }}" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
                                     </form>
